@@ -53,4 +53,4 @@ must remain explicitly distinguishable.
 
 ## License
 
-To be determined.
+MIT License. See [LICENSE](LICENSE) for details.
