@@ -1,0 +1,35 @@
+services:
+  development:
+    build:
+      context: .
+      target: development
+
+    ports:
+      - "127.0.0.1:5173:5173"
+
+    volumes:
+      - .:/app
+      - atomica_modules:/app/node_modules
+
+    command: >
+      sh -c "npm ci &&
+      npm run dev -- --host 0.0.0.0"
+
+    profiles:
+      - dev
+
+  production:
+    build:
+      context: .
+      target: production
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    restart: unless-stopped
+
+    profiles:
+      - prod
+
+volumes:
+  atomica_modules:
