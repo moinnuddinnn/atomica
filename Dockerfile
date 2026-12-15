@@ -1,5 +1,5 @@
 # Development environment
-FROM node:24-bookworm-slim AS development
+FROM node:26-bookworm-slim AS development
 
 WORKDIR /app
 
