@@ -4,6 +4,7 @@ export type ElectronBlock = 's' | 'p' | 'd' | 'f'
 
 export interface PeriodicElement extends Element {
   readonly block: ElectronBlock
+  readonly fullElectronConfiguration: string | null
 
   readonly position: {
     readonly column: number
