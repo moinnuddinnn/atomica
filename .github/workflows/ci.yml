@@ -96,7 +96,7 @@ jobs:
 
       - name: Test health endpoint
         run: |
-          curl --retry 10 --retry-connrefused --retry-delay 1 \
+          curl --retry 20 --retry-all-errors --retry-delay 2 --max-time 5 \
             --fail http://localhost:8080/health
 
       - name: Test application endpoint
