@@ -54,3 +54,10 @@ must remain explicitly distinguishable.
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+## Scientific Data
+
+ATOMICA uses separately licensed scientific datasets.
+
+See [Data Sources](docs/DATA_SOURCES.md) for attribution,
+scientific assumptions, provenance and licensing information.
