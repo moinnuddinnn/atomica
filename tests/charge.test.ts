@@ -52,9 +52,7 @@ describe('Atomic charge', () => {
       [Infinity, 2],
       [6, NaN],
     ])('rejects composition (%s, %s)', (protons, electrons) => {
-      expect(() => calculateCharge(protons, electrons)).toThrow(
-        RangeError,
-      )
+      expect(() => calculateCharge(protons, electrons)).toThrow(RangeError)
     })
   })
 })

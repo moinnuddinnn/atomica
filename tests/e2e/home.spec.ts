@@ -23,9 +23,7 @@ test.describe('ATOMICA initialization', () => {
   test('displays the initialization status', async ({ page }) => {
     await page.goto('/')
 
-    await expect(
-      page.getByText('System initialized'),
-    ).toBeVisible()
+    await expect(page.getByText('System initialized')).toBeVisible()
   })
 
   test('loads without uncaught JavaScript errors', async ({ page }) => {
