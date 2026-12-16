@@ -13,14 +13,21 @@ import {
   type PreviewMode,
 } from '../../rendering/geometry/atomicPreview'
 
+import { createHydrogenicPreview } from '../../rendering/geometry/hydrogenicPreview'
+
 interface AtomViewportProps {
   element: PeriodicElement
   mode: PreviewMode
+  hydrogenicLevel?: number
 }
 
 type RendererStatus = 'loading' | 'ready' | 'unavailable'
 
-export default function AtomViewport({ element, mode }: AtomViewportProps) {
+export default function AtomViewport({
+  element,
+  mode,
+  hydrogenicLevel,
+}: AtomViewportProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   const managerRef = useRef<SceneManager | null>(null)
@@ -74,7 +81,10 @@ export default function AtomViewport({ element, mode }: AtomViewportProps) {
 
     if (!manager) return
 
-    const preview = createAtomicPreview(element, mode)
+    const preview =
+      mode === 'bohr' && hydrogenicLevel !== undefined
+        ? createHydrogenicPreview(element.atomicNumber, hydrogenicLevel)
+        : createAtomicPreview(element, mode)
 
     manager.setModel(preview.object, preview.radius)
 
@@ -89,7 +99,7 @@ export default function AtomViewport({ element, mode }: AtomViewportProps) {
         animationRef.current = null
       }
     }
-  }, [element, mode])
+  }, [element, mode, hydrogenicLevel])
 
   useEffect(() => {
     const controller = animationRef.current
@@ -98,7 +108,7 @@ export default function AtomViewport({ element, mode }: AtomViewportProps) {
 
     controller.setSpeed(playbackSpeed)
     controller.setPlaying(mode === 'bohr' && isPlaying)
-  }, [element, mode, isPlaying, playbackSpeed])
+  }, [element, mode, hydrogenicLevel, isPlaying, playbackSpeed])
 
   useEffect(() => {
     managerRef.current?.setAutoRotate(autoRotate)
@@ -148,7 +158,9 @@ export default function AtomViewport({ element, mode }: AtomViewportProps) {
           <span data-testid="preview-caption">
             {element.name} ·{' '}
             {mode === 'bohr'
-              ? 'Illustrative shell model'
+              ? hydrogenicLevel !== undefined
+                ? `Hydrogenic Bohr model · n = ${hydrogenicLevel}`
+                : 'Illustrative shell model'
               : 'Symbolic nucleus preview'}
           </span>
 
