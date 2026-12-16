@@ -75,6 +75,10 @@ export function createAtomicPreview(
 
     shell.add(ring)
 
+    const orbit = new THREE.Group()
+    orbit.name = `electron-orbit-${index + 1}`
+    shell.add(orbit)
+
     for (let i = 0; i < electronCount; i++) {
       const angle = (i / electronCount) * Math.PI * 2 + index * 0.4
 
@@ -88,7 +92,7 @@ export function createAtomicPreview(
         Math.sin(angle) * radius,
       )
 
-      shell.add(electron)
+      orbit.add(electron)
     }
 
     shell.rotation.x = index * 0.38 + 0.3
