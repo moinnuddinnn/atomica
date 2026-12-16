@@ -4,6 +4,7 @@ import { useSimulationStore } from '../../store/simulationStore'
 import type { SimulationMode } from '../../types/simulation'
 
 import AtomViewport from './AtomViewport'
+import BohrLaboratory from '../bohr-lab/BohrLaboratory'
 
 const modes: Record<SimulationMode, string> = {
   bohr: 'Bohr model',
@@ -49,7 +50,9 @@ export default function AtomWorkspace() {
         ))}
       </div>
 
-      {mode === 'bohr' || mode === 'nucleus' ? (
+      {mode === 'bohr' ? (
+        <BohrLaboratory element={element} />
+      ) : mode === 'nucleus' ? (
         <AtomViewport element={element} mode={mode} />
       ) : (
         <div className="simulation-viewport">
@@ -66,7 +69,7 @@ export default function AtomWorkspace() {
       )}
 
       <div className="shell-section">
-        <span className="eyebrow">ELECTRON SHELL POPULATIONS</span>
+        <span className="eyebrow">NEUTRAL ATOM SHELL POPULATIONS</span>
 
         <div className="shell-populations">
           {element.electronShells?.map((count, index) => (
