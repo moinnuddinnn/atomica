@@ -1,8 +1,34 @@
 #!/bin/sh
 
+set -e
+
 echo "Running ATOMICA pre-commit checks..."
 
-npm run format:check &&
-npm run lint &&
-npm run typecheck &&
+echo "[1/5] Automatically formatting staged source files..."
+
+git diff --cached --name-only --diff-filter=ACMR -z -- \
+  src/ tests/ vitest.config.ts playwright.config.ts |
+  xargs -0 -r sh -c '
+    for file do
+      if ! git diff --quiet -- "$file"; then
+        echo "Unstaged changes in $file. Stage or stash them first."
+        exit 1
+      fi
+      npx prettier --write "$file" || exit 1
+      git add -- "$file" || exit 1
+    done
+  ' sh
+
+echo "[2/5] Checking formatting..."
+npm run format:check
+
+echo "[3/5] Running ESLint..."
+npm run lint
+
+echo "[4/5] Checking TypeScript..."
+npm run typecheck
+
+echo "[5/5] Running unit tests..."
 npm test
+
+echo "SUCCESS: All pre-commit checks passed!"
