@@ -4,6 +4,10 @@ import type { PeriodicElement } from '../../types/periodicTable'
 
 import { SceneManager } from '../../rendering/core/SceneManager'
 
+import { AtomicAnimationController } from '../../animation/core/AtomicAnimationController'
+
+import { useSimulationStore } from '../../store/simulationStore'
+
 import {
   createAtomicPreview,
   type PreviewMode,
@@ -21,9 +25,19 @@ export default function AtomViewport({ element, mode }: AtomViewportProps) {
 
   const managerRef = useRef<SceneManager | null>(null)
 
+  const animationRef = useRef<AtomicAnimationController | null>(null)
+
   const [status, setStatus] = useState<RendererStatus>('loading')
 
   const [autoRotate, setAutoRotate] = useState(false)
+
+  const isPlaying = useSimulationStore((state) => state.isPlaying)
+
+  const playbackSpeed = useSimulationStore((state) => state.playbackSpeed)
+
+  const setPlaying = useSimulationStore((state) => state.setPlaying)
+
+  const setPlaybackSpeed = useSimulationStore((state) => state.setPlaybackSpeed)
 
   useEffect(() => {
     const container = containerRef.current
@@ -47,8 +61,10 @@ export default function AtomViewport({ element, mode }: AtomViewportProps) {
     return () => {
       cancelAnimationFrame(frame)
 
-      managerRef.current?.dispose()
+      animationRef.current?.dispose()
+      animationRef.current = null
 
+      managerRef.current?.dispose()
       managerRef.current = null
     }
   }, [])
@@ -61,11 +77,39 @@ export default function AtomViewport({ element, mode }: AtomViewportProps) {
     const preview = createAtomicPreview(element, mode)
 
     manager.setModel(preview.object, preview.radius)
+
+    const controller = new AtomicAnimationController(preview.object)
+
+    animationRef.current = controller
+
+    return () => {
+      controller.dispose()
+
+      if (animationRef.current === controller) {
+        animationRef.current = null
+      }
+    }
   }, [element, mode])
+
+  useEffect(() => {
+    const controller = animationRef.current
+
+    if (!controller) return
+
+    controller.setSpeed(playbackSpeed)
+    controller.setPlaying(mode === 'bohr' && isPlaying)
+  }, [element, mode, isPlaying, playbackSpeed])
 
   useEffect(() => {
     managerRef.current?.setAutoRotate(autoRotate)
   }, [autoRotate])
+
+  function resetAnimation() {
+    animationRef.current?.reset()
+    setPlaying(false)
+  }
+
+  const playbackDisabled = status !== 'ready' || mode !== 'bohr'
 
   return (
     <div className="atom-viewer">
@@ -110,6 +154,70 @@ export default function AtomViewport({ element, mode }: AtomViewportProps) {
 
           <span>NOT TO SCALE</span>
         </div>
+      </div>
+
+      <div className="playback-panel">
+        <div className="playback-heading">
+          <span className="eyebrow">ANIMATION CONTROL</span>
+
+          <span
+            className={`playback-status ${
+              isPlaying && !playbackDisabled ? 'playing' : ''
+            }`}
+            aria-live="polite"
+          >
+            {playbackDisabled
+              ? 'UNAVAILABLE'
+              : isPlaying
+                ? 'PLAYING'
+                : 'PAUSED'}
+          </span>
+        </div>
+
+        <div className="playback-controls">
+          <button
+            className="playback-button primary-playback"
+            disabled={playbackDisabled}
+            aria-pressed={isPlaying && !playbackDisabled}
+            onClick={() => setPlaying(!isPlaying)}
+          >
+            {isPlaying && !playbackDisabled
+              ? 'Ⅱ Pause electrons'
+              : '▶ Play electrons'}
+          </button>
+
+          <button
+            className="playback-button"
+            disabled={playbackDisabled}
+            onClick={resetAnimation}
+          >
+            Reset animation
+          </button>
+
+          <label className="speed-control">
+            <span>Animation speed</span>
+
+            <select
+              aria-label="Animation speed"
+              value={playbackSpeed}
+              disabled={playbackDisabled}
+              onChange={(event) => setPlaybackSpeed(Number(event.target.value))}
+            >
+              <option value={0.25}>0.25×</option>
+              <option value={0.5}>0.5×</option>
+              <option value={1}>1×</option>
+              <option value={1.5}>1.5×</option>
+              <option value={2}>2×</option>
+              <option value={3}>3×</option>
+              <option value={4}>4×</option>
+            </select>
+          </label>
+        </div>
+
+        <p className="scientific-disclaimer">
+          Electron motion is illustrative. Animation speed does not represent
+          physical time.
+        </p>
       </div>
 
       <div className="viewport-controls">
