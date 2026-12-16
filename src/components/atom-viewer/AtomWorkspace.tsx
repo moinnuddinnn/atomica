@@ -1,6 +1,9 @@
 import { getElementByAtomicNumber } from '../../data/elements'
 import { useSimulationStore } from '../../store/simulationStore'
+
 import type { SimulationMode } from '../../types/simulation'
+
+import AtomViewport from './AtomViewport'
 
 const modes: Record<SimulationMode, string> = {
   bohr: 'Bohr model',
@@ -13,6 +16,7 @@ export default function AtomWorkspace() {
   const atomicNumber = useSimulationStore((state) => state.selectedAtomicNumber)
 
   const mode = useSimulationStore((state) => state.mode)
+
   const setMode = useSimulationStore((state) => state.setMode)
 
   const element = getElementByAtomicNumber(atomicNumber)
@@ -25,10 +29,11 @@ export default function AtomWorkspace() {
       <div className="section-heading">
         <div>
           <span className="eyebrow">03 / ATOMIC LABORATORY</span>
+
           <h2>{element.name} Simulator</h2>
         </div>
 
-        <span className="workspace-status">ENGINE INITIALIZED</span>
+        <span className="workspace-status">RENDERING MODULE</span>
       </div>
 
       <div className="simulation-modes">
@@ -44,17 +49,21 @@ export default function AtomWorkspace() {
         ))}
       </div>
 
-      <div className="simulation-viewport">
-        <div className="viewport-crosshair" />
+      {mode === 'bohr' || mode === 'nucleus' ? (
+        <AtomViewport element={element} mode={mode} />
+      ) : (
+        <div className="simulation-viewport">
+          <div className="viewport-crosshair" />
 
-        <div className="viewport-symbol">{element.symbol}</div>
+          <div className="viewport-symbol">{element.symbol}</div>
 
-        <span className="eyebrow">{modes[mode]}</span>
+          <span className="eyebrow">{modes[mode]}</span>
 
-        <p>3D rendering module pending</p>
+          <p>Quantum visualization under development</p>
 
-        <small>Scientific data loaded successfully</small>
-      </div>
+          <small>Scientific data loaded successfully</small>
+        </div>
+      )}
 
       <div className="shell-section">
         <span className="eyebrow">ELECTRON SHELL POPULATIONS</span>
@@ -63,7 +72,9 @@ export default function AtomWorkspace() {
           {element.electronShells?.map((count, index) => (
             <div className="shell-counter" key={index}>
               <small>n = {index + 1}</small>
+
               <strong>{count}</strong>
+
               <span>electrons</span>
             </div>
           ))}
