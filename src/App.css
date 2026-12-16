@@ -781,3 +781,140 @@
     transition: none;
   }
 }
+
+/* ========================================
+   MATHEMATICAL BOHR LABORATORY
+   ======================================== */
+
+.bohr-model-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.bohr-model-selector button[aria-pressed='true'] {
+  background: #083344;
+  border-color: #22d3ee;
+  color: #67e8f9;
+}
+
+.bohr-model-selector button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bohr-experiment {
+  margin-top: 20px;
+  padding: 20px;
+  background: #080f1c;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+}
+
+.bohr-statistics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.bohr-statistics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 14px;
+
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+}
+
+.bohr-statistics small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.bohr-statistics strong {
+  color: #67e8f9;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.bohr-level-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.bohr-level-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.bohr-level-controls select {
+  padding: 10px 14px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  color: #67e8f9;
+}
+
+.bohr-energy-diagram {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 10px;
+
+  background: #030711;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+
+  font-family: monospace;
+}
+
+.photon-result {
+  padding: 16px;
+  border: 1px solid #334155;
+  border-left: 3px solid #fbbf24;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.photon-result h3 {
+  color: #fbbf24;
+}
+
+.photon-result.emission {
+  border-left-color: #4ade80;
+}
+
+.photon-result.emission h3 {
+  color: #4ade80;
+}
+
+.photon-result p {
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.transition-button {
+  width: 100%;
+  margin-top: 14px;
+  background: #083344;
+  color: #67e8f9;
+  border-color: #0891b2;
+}
+
+@media (max-width: 600px) {
+  .bohr-experiment {
+    padding: 12px;
+  }
+}
