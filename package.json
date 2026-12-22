@@ -21,7 +21,7 @@
     "data:import": "node scripts/import-elements.mjs && prettier --write src/data/elements/elements.ts"
   },
   "dependencies": {
-    "animejs": "^5.0.1",
+    "animejs": "^5.1.0",
     "d3": "^7.9.2",
     "mathjs": "^15.3.0",
     "react": "^19.3.1",
